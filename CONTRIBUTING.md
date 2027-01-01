@@ -17,10 +17,12 @@ bughunt is a security research skill and local toolkit. Contributions are welcom
 Requirements: Python 3.11+, Bash (for shell installers on POSIX), optional PowerShell 5.1+ for Windows script checks, and `git`.
 
 ```bash
-git clone <your-fork-url> bughunt
+git clone https://github.com/bolajiev/bughunt.git
 cd bughunt
 bash scripts/validate.sh
 ```
+
+Fork the repository on GitHub if you plan to contribute changes.
 
 The project has no install-time Python dependencies. Tests use `unittest` and local temporary files.
 

@@ -91,6 +91,13 @@ bughunt/
 
 ## Installation
 
+Clone the repository (or download a release archive) and run the installer from its root:
+
+```bash
+git clone https://github.com/bolajiev/bughunt.git
+cd bughunt
+```
+
 ### Codex (recommended)
 
 Codex reads repository skills from `.agents/skills/` and user skills from `~/.agents/skills/`.

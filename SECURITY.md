@@ -11,7 +11,7 @@
 
 If you find a security issue in bughunt itself—for example a scope-guard bypass, a redaction failure that leaks secrets, unsafe installer behavior, path traversal in a local tool, or a validator bypass that lets an unverified finding pass as final—report it privately.
 
-Preferred channel: use the repository hosting platform's private vulnerability reporting or security advisory feature for the bughunt repository. If that is unavailable, contact the maintainers through the private channel listed on the repository page. Do not open a public issue with exploit details, live credentials, or personal data.
+Preferred channel: use GitHub private vulnerability reporting at https://github.com/bolajiev/bughunt/security/advisories/new (enabled for this repository). If that is unavailable, contact the maintainers through the private channel listed on the repository page. Do not open a public issue with exploit details, live credentials, or personal data.
 
 Include:
 
