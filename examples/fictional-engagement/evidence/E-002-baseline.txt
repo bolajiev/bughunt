@@ -1,0 +1,24 @@
+# Fictional evidence E-002 — baseline request for the second owned invoice
+# Captured: 2026-12-21T15:03:50Z
+# Actor: researcher-account-b (member of tenant B)
+# Target: https://api.northwind.example/v1/invoices/1002
+
+GET /v1/invoices/1002 HTTP/2
+Host: api.northwind.example
+Authorization: [REDACTED]
+Accept: application/json
+X-Research-Account: researcher-account-b
+
+HTTP/2 200
+content-type: application/json
+cache-control: no-store
+x-request-id: fictional-request-0002
+
+{
+  "invoice_id": "INV-1002",
+  "tenant_id": "tenant-b",
+  "amount": "17.50",
+  "currency": "USD",
+  "status": "open",
+  "billing_email": "[REDACTED]"
+}

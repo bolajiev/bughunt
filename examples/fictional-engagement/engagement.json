@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "engagement_id": "northwind-example-20261220",
+  "name": "Northwind Example Labs — Fictional Private Program",
+  "slug": "northwind-example-labs",
+  "engagement_type": "private-program",
+  "platform": "Private disclosure (fictional)",
+  "program_url": "https://program.northwind.example/rules",
+  "researcher": "Example Researcher",
+  "created_at": "2026-12-20T10:00:00Z",
+  "status": "reported",
+  "program_rules": {
+    "published_rules_url": "https://program.northwind.example/rules",
+    "rules_checked_at": "2026-12-20",
+    "rate_limit_notes": "One request per second; minimal read-only validation.",
+    "testing_window_notes": "No schedule restriction stated in the fictional policy.",
+    "allowed_methods_notes": "Manual, low-impact testing with researcher-owned accounts; authorization comparisons limited to the two supplied test tenants.",
+    "disclosure_notes": "Coordinated private disclosure only; no public disclosure before written approval."
+  },
+  "authorized_accounts": [
+    {
+      "alias": "researcher-account-a",
+      "role": "Member, tenant A",
+      "ownership": "researcher-owned fictional test account",
+      "notes": "Owns invoice INV-1001 (identifier 1001)."
+    },
+    {
+      "alias": "researcher-account-b",
+      "role": "Member, tenant B",
+      "ownership": "researcher-owned fictional test account",
+      "notes": "Owns invoice INV-1002 (identifier 1002). Used for the single ownership comparison."
+    }
+  ],
+  "documentation": [
+    "README.md",
+    "evidence/E-001-response.txt",
+    "evidence/E-002-baseline.txt"
+  ],
+  "source_code": [],
+  "notes": "Fictional engagement for offline validation and demonstration. All names, hosts, accounts, requests, and responses are invented. No credentials are stored."
+}

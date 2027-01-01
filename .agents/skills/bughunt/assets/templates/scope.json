@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "engagement": {
+    "name": "",
+    "type": "bug-bounty",
+    "notes": ""
+  },
+  "authorization": {
+    "confirmed": false,
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "evidence": "",
+    "lab_environment": false
+  },
+  "targets": {
+    "domains": [],
+    "subdomains": [],
+    "wildcard_domains": [],
+    "ip_addresses": [],
+    "cidr_ranges": [],
+    "excluded_domains": [],
+    "excluded_ips": [],
+    "excluded_cidrs": [],
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "paths": [
+      "/"
+    ],
+    "excluded_paths": [],
+    "testing_windows": []
+  },
+  "testing": {
+    "allowed_categories": [
+      "reconnaissance",
+      "authentication",
+      "authorization",
+      "business-logic",
+      "client-side",
+      "injection",
+      "api",
+      "cloud-configuration",
+      "source-review"
+    ],
+    "forbidden_categories": [],
+    "rate_limits": {
+      "requests_per_second": 1,
+      "notes": ""
+    },
+    "notes": ""
+  }
+}

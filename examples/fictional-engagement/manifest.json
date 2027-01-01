@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "evidence/E-001-response.txt",
+      "sha256": "58da48e2e00be6536ced80e54cdfa7e270308cbe5342d0139f282e60b4ae5151",
+      "size_bytes": 679
+    },
+    {
+      "path": "evidence/E-002-baseline.txt",
+      "sha256": "949f430cea79b6a440c599429ba22f6ebeab3e201d4bb6a1dac996da2fa94759",
+      "size_bytes": 626
+    }
+  ],
+  "generated_at": "2027-01-01T16:08:49Z",
+  "roots": [
+    "evidence"
+  ],
+  "schema_version": "1.0",
+  "tool": "bughunt-evidence-manifest",
+  "total_bytes": 1305,
+  "total_files": 2
+}

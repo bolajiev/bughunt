@@ -1,0 +1,22 @@
+[project]
+name = "bughunt"
+version = "1.0.0"
+description = "bughunt: an evidence-driven, authorization-gated bug bounty research Agent Skill and offline toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "bughunt contributors" }]
+keywords = ["security", "bug-bounty", "agent-skills", "application-security", "owasp"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+

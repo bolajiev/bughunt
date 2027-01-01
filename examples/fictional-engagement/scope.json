@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "engagement": {
+    "name": "Northwind Example Labs — Fictional Private Program",
+    "type": "private-program",
+    "notes": "Entire engagement is fictional and uses the reserved .example TLD. It exists to demonstrate configuration and validation. No live target is referenced."
+  },
+  "authorization": {
+    "confirmed": true,
+    "confirmed_by": "Fictional program policy (example data only)",
+    "confirmed_at": "2026-12-20T10:00:00Z",
+    "evidence": "README.md (Authorization section in this fictional example)",
+    "lab_environment": false
+  },
+  "targets": {
+    "domains": [
+      "api.northwind.example"
+    ],
+    "subdomains": [],
+    "wildcard_domains": [],
+    "ip_addresses": [],
+    "cidr_ranges": [],
+    "excluded_domains": [
+      "admin.northwind.example"
+    ],
+    "excluded_ips": [],
+    "excluded_cidrs": [],
+    "protocols": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "paths": [
+      "/v1"
+    ],
+    "excluded_paths": [
+      "/v1/admin"
+    ],
+    "testing_windows": []
+  },
+  "testing": {
+    "allowed_categories": [
+      "reconnaissance",
+      "authorization"
+    ],
+    "forbidden_categories": [
+      "denial-of-service"
+    ],
+    "rate_limits": {
+      "requests_per_second": 1,
+      "notes": "Fictional program allows one request per second and single-request ownership comparisons only."
+    },
+    "notes": "No scanner, brute force, enumeration, or social engineering is authorized in this fictional program."
+  }
+}

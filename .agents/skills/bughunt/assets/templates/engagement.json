@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "engagement_id": "",
+  "name": "",
+  "slug": "",
+  "engagement_type": "bug-bounty",
+  "platform": "",
+  "program_url": "",
+  "researcher": "",
+  "created_at": "",
+  "status": "intake",
+  "program_rules": {
+    "published_rules_url": "",
+    "rules_checked_at": "",
+    "rate_limit_notes": "",
+    "testing_window_notes": "",
+    "allowed_methods_notes": "",
+    "disclosure_notes": ""
+  },
+  "authorized_accounts": [],
+  "documentation": [],
+  "source_code": [],
+  "notes": ""
+}
