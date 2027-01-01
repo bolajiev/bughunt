@@ -4,9 +4,30 @@ bughunt integrates at three levels: agent clients that load the skill, optional 
 
 ## 1. Agent clients
 
+### OpenCode
+
+OpenCode V2 discovers skills automatically from:
+
+- global native: `~/.config/opencode/skills/<skill-id>/SKILL.md` or `skills/<skill-id>.md`
+- project native: `.opencode/skills/<skill-id>/SKILL.md`
+- global compatibility: `~/.claude/skills`, `~/.agents/skills`
+- project compatibility: `.claude/skills`, `.agents/skills`
+
+The **directory name is the skill ID**. `bughunt/SKILL.md` has ID `bughunt`; the frontmatter `name` is only the display label. OpenCode lists the skill by ID, name, and description and loads it through its `skill` tool or when the researcher mentions `@bughunt` in a prompt.
+
+bughunt support:
+
+- `--opencode-user` → `~/.config/opencode/skills/bughunt/` (global for every OpenCode project)
+- `--opencode-repo <repo>` → `<repo>/.opencode/skills/bughunt/` (project native)
+- Inside this repository, OpenCode already discovers `.agents/skills/bughunt` through project compatibility.
+- Explicit prompt activation: `@bughunt`.
+- OpenCode watches config and reloads skills; if a skill does not appear, use `/reload`.
+
+No `opencode.json` change is required for the documented install paths. Add an explicit `skills` array only if you keep the skill in a different local directory or an HTTP catalog. The `agents/openai.yaml` metadata file is specific to Codex and is ignored by OpenCode. Bughunt does not set `opencode/autoinvoke: false`, so OpenCode may also load it automatically when the description matches.
+
 ### Codex
 
-Codex is the primary target. Current Codex documentation describes:
+Codex is a first-class target. Current Codex documentation describes:
 
 - repository skills under `.agents/skills/` (scanned from the working directory up to the repository root),
 - user skills under `$HOME/.agents/skills/`,

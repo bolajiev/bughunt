@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install or update bughunt for Codex, Claude Code, or another
+# Install or update bughunt for OpenCode, Codex, Claude Code, or another
 # Agent Skills-compatible client. No network access is performed.
 set -euo pipefail
 
@@ -8,6 +8,8 @@ usage() {
 Usage: scripts/install.sh [TARGET] [--update]
 
 Targets (choose one; default: --codex-user):
+  --opencode-user              Install to ~/.config/opencode/skills/bughunt
+  --opencode-repo DIR          Install to DIR/.opencode/skills/bughunt
   --codex-user                 Install to ~/.agents/skills/bughunt
   --codex-repo DIR             Install to DIR/.agents/skills/bughunt
   --claude-user                Install to ~/.claude/skills/bughunt
@@ -43,13 +45,13 @@ UPDATE=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --codex-user|--claude-user)
+    --opencode-user|--codex-user|--claude-user)
       [[ "$TARGET_SET" -eq 0 ]] || die "choose exactly one target"
       TARGET_KIND="${1#--}"
       TARGET_SET=1
       shift
       ;;
-    --codex-repo|--claude-repo)
+    --opencode-repo|--codex-repo|--claude-repo)
       [[ "$TARGET_SET" -eq 0 ]] || die "choose exactly one target"
       TARGET_KIND="${1#--}"
       TARGET_SET=1
@@ -88,20 +90,23 @@ command -v "$PYTHON_BIN" >/dev/null 2>&1 || die "python3 was not found; Python 3
   || die "Python 3.11 or newer is required"
 
 case "$TARGET_KIND" in
+  opencode-user)
+    DEST="$HOME/.config/opencode/skills/bughunt"
+    ;;
   codex-user)
     DEST="$HOME/.agents/skills/bughunt"
     ;;
   claude-user)
     DEST="$HOME/.claude/skills/bughunt"
     ;;
-  codex-repo|claude-repo)
+  opencode-repo|codex-repo|claude-repo)
     [[ -d "$REPO_DIR" ]] || die "repository directory does not exist: $REPO_DIR"
     REPO_DIR="$(cd "$REPO_DIR" && pwd -P)"
-    if [[ "$TARGET_KIND" == "codex-repo" ]]; then
-      DEST="$REPO_DIR/.agents/skills/bughunt"
-    else
-      DEST="$REPO_DIR/.claude/skills/bughunt"
-    fi
+    case "$TARGET_KIND" in
+      opencode-repo) DEST="$REPO_DIR/.opencode/skills/bughunt" ;;
+      codex-repo) DEST="$REPO_DIR/.agents/skills/bughunt" ;;
+      claude-repo) DEST="$REPO_DIR/.claude/skills/bughunt" ;;
+    esac
     ;;
   dest)
     [[ -n "$DEST_OVERRIDE" ]] || die "--dest must not be empty"
@@ -203,14 +208,20 @@ fi
 FILE_COUNT="$(grep -vc '^#' "$DEST/.bughunt-install-manifest" || true)"
 printf 'Installed bughunt skill version %s (%s shipped files) to:\n  %s\n' "$VERSION" "$FILE_COUNT" "$DEST"
 case "$TARGET_KIND" in
+  opencode-*)
+    printf '\nOpenCode activation: @bughunt in a prompt (or let OpenCode load it automatically).\n'
+    printf 'OpenCode loads local skills live; run /reload if it does not appear.\n'
+    ;;
   codex-*)
     printf '\nCodex activation: $bughunt\n'
+    printf 'Codex normally detects skill changes automatically; restart Codex if the skill does not appear.\n'
     ;;
   claude-*)
     printf '\nClaude Code activation: /bughunt\n'
+    printf 'Restart Claude Code if the skill does not appear.\n'
     ;;
   *)
-    printf '\nActivate the skill using your client'"'"'s skill-name syntax (for example $ or / plus bughunt).\n'
+    printf '\nActivate the skill using your client'"'"'s skill-name syntax (for example @, $, or / plus bughunt).\n'
+    printf 'Reload or restart the client if the skill does not appear.\n'
     ;;
 esac
-printf 'Restart guidance: Codex normally detects skill changes automatically; restart the client if the skill does not appear.\n'

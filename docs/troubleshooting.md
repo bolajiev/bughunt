@@ -4,6 +4,16 @@ Start by reading the script's `--help` and the exact error text. Most scripts re
 
 ## 1. Skill activation
 
+### The skill does not appear in OpenCode
+
+- Confirm the directory is one of `$HOME/.config/opencode/skills/bughunt/`, `<repo>/.opencode/skills/bughunt/`, `<repo>/.agents/skills/bughunt/`, or another source listed in OpenCode's skills documentation.
+- The file must be named exactly `SKILL.md` and live directly inside the `bughunt` directory, or be a root-level `bughunt.md`.
+- The skill ID is path-derived and case-sensitive: use `@bughunt` in a prompt or load ID `bughunt` through the skill tool. The frontmatter display name is not the ID.
+- Confirm `description` is present so the skill can be advertised.
+- Run `/reload` in OpenCode. Config and skill changes are normally picked up live, so a full restart should not be required.
+- If you installed with `--opencode-user`, run OpenCode from any directory; if you installed with `--opencode-repo`, OpenCode must be started inside that repository or a subdirectory.
+- OpenCode config `skills` arrays can add other directories if you did not use a documented install location.
+
 ### The skill does not appear in Codex
 
 - Confirm the directory is one of `$HOME/.agents/skills/bughunt/`, `<repo>/.agents/skills/bughunt/`, or a directory Codex scans in your workspace.
@@ -14,13 +24,14 @@ Start by reading the script's `--help` and the exact error text. Most scripts re
 
 ### The skill does not appear in another client
 
-- Check that client's documented skill directory. A skill installed with `--codex-user` is not necessarily loaded by Claude Code or another client.
-- Use `--claude-user`, `--claude-repo`, or `--dest` as appropriate.
+- Check that client's documented skill directory. A skill installed with `--opencode-user` or `--codex-user` is not necessarily loaded by Claude Code or another client.
+- Use `--opencode-user`, `--opencode-repo`, `--claude-user`, `--claude-repo`, or `--dest` as appropriate.
 - Confirm the client supports the Agent Skills format and reads `SKILL.md`.
-- Restart the client.
+- Reload or restart the client as its documentation requires.
 
 ### Activation command
 
+- OpenCode: `@bughunt` in a prompt, or let OpenCode load it automatically
 - Codex: `$bughunt`
 - Claude Code: `/bughunt`
 - Other clients: their syntax plus `bughunt`

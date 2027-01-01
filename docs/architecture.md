@@ -7,7 +7,7 @@ bughunt is a skill package plus a small local toolkit. It does not run a server,
 | Goal | Design choice |
 | --- | --- |
 | Portable Agent Skill | Standard `SKILL.md` frontmatter, progressive disclosure, relative references, no client-only required fields |
-| Codex-first, other clients supported | Repository/user `.agents/skills` layout, verified Claude Code paths, exact `--dest` escape hatch |
+| OpenCode-first support on this machine, portable to Codex/Claude | Native OpenCode `~/.config/opencode/skills` and `.opencode/skills` targets, Codex `.agents/skills`, Claude Code `.claude/skills`, OpenCode compatibility discovery, exact `--dest` escape hatch |
 | Fail closed | Scope and authorization guard denies by default; active testing requires every gate |
 | Evidence-driven | Status ladder, final-report gate, manifests, section validation |
 | Minimal dependencies | Python 3.11+ standard library only; optional tools are external and never bundled |

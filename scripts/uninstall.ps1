@@ -8,6 +8,12 @@ including engagement workspaces created inside the skill directory, are
 preserved. If no manifest exists, uninstall refuses to guess.
 
 .EXAMPLE
+.\scripts\uninstall.ps1 -OpenCodeUser
+
+.EXAMPLE
+.\scripts\uninstall.ps1 -OpenCodeRepo C:\src\my-project
+
+.EXAMPLE
 .\scripts\uninstall.ps1 -CodexUser
 
 .EXAMPLE
@@ -15,6 +21,8 @@ preserved. If no manifest exists, uninstall refuses to guess.
 #>
 [CmdletBinding()]
 param(
+    [switch]$OpenCodeUser,
+    [string]$OpenCodeRepo = "",
     [switch]$CodexUser,
     [string]$CodexRepo = "",
     [switch]$ClaudeUser,
@@ -31,6 +39,8 @@ function Fail-Uninstall {
 }
 
 $selected = 0
+if ($OpenCodeUser) { $selected++ }
+if ($OpenCodeRepo -ne "") { $selected++ }
 if ($CodexUser) { $selected++ }
 if ($CodexRepo -ne "") { $selected++ }
 if ($ClaudeUser) { $selected++ }
@@ -39,19 +49,25 @@ if ($Destination -ne "") { $selected++ }
 if ($selected -gt 1) { Fail-Uninstall "choose exactly one target" }
 if ($selected -eq 0) { $CodexUser = $true }
 
-if ($CodexUser) {
+if ($OpenCodeUser) {
+    $dest = Join-Path $HOME ".config\opencode\skills\bughunt"
+}
+elseif ($CodexUser) {
     $dest = Join-Path $HOME ".agents\skills\bughunt"
 }
 elseif ($ClaudeUser) {
     $dest = Join-Path $HOME ".claude\skills\bughunt"
 }
-elseif ($CodexRepo -ne "" -or $ClaudeRepo -ne "") {
-    $repoDir = if ($CodexRepo -ne "") { $CodexRepo } else { $ClaudeRepo }
+elseif ($OpenCodeRepo -ne "" -or $CodexRepo -ne "" -or $ClaudeRepo -ne "") {
+    $repoDir = if ($OpenCodeRepo -ne "") { $OpenCodeRepo } elseif ($CodexRepo -ne "") { $CodexRepo } else { $ClaudeRepo }
     if (-not (Test-Path -LiteralPath $repoDir -PathType Container)) {
         Fail-Uninstall "repository directory does not exist: $repoDir"
     }
     $repoDir = (Resolve-Path -LiteralPath $repoDir).Path
-    if ($CodexRepo -ne "") {
+    if ($OpenCodeRepo -ne "") {
+        $dest = Join-Path $repoDir ".opencode\skills\bughunt"
+    }
+    elseif ($CodexRepo -ne "") {
         $dest = Join-Path $repoDir ".agents\skills\bughunt"
     }
     else {

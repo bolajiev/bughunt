@@ -2,6 +2,18 @@
 
 All notable changes to bughunt are documented here. The format is based on Keep a Changelog; versions use semantic versioning.
 
+## [1.1.0] - 2027-01-01
+
+### Added
+
+- Native OpenCode installation targets: `--opencode-user` (`~/.config/opencode/skills/bughunt`), `--opencode-repo` (`<repo>/.opencode/skills/bughunt`), and PowerShell equivalents `-OpenCodeUser` / `-OpenCodeRepo`.
+- OpenCode activation and compatibility guidance: `@bughunt` prompt activation, path-derived skill ID, native and compatibility discovery locations, `/reload` behavior, and source-index entries.
+- OpenCode uninstall targets in `uninstall.sh` and `uninstall.ps1`.
+
+### Changed
+
+- README, installation, integration, architecture, and troubleshooting docs now present OpenCode as a first-class supported client alongside Codex and Claude Code.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

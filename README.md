@@ -17,7 +17,7 @@ It is not a scanner, a dashboard, a SaaS platform, or an autonomous hacking bot.
 | Evidence handling | Offline HAR analysis, secret redaction, SHA-256 manifests, verification, redacted evidence templates |
 | Reporting | Individual finding format, multi-finding report format, placeholder/secret checks, final-report gating, platform-neutral submission guidance |
 | Tool awareness | Catalog of Burp Suite, ZAP, Nmap, Nuclei, httpx, Subfinder, Amass, Katana, ffuf, curl, jq, Semgrep, Gitleaks, browser devtools, and Python with network/permission notes |
-| Installation | Codex user and repository installs, Claude Code user and repository installs, generic client destination, safe update/uninstall, Windows PowerShell scripts |
+| Installation | OpenCode, Codex, and Claude Code user/repository installs, generic client destination, safe update/uninstall, Windows PowerShell scripts |
 
 ## Core principles
 
@@ -86,7 +86,7 @@ bughunt/
 
 - Python **3.11+** for the bundled scripts (standard library only).
 - A POSIX shell (Linux, macOS, WSL, Git Bash) for the shell installers, or Windows PowerShell 5.1+ for the PowerShell installers.
-- An Agent Skills-compatible client for agent use, with Codex as the primary target.
+- An Agent Skills-compatible client for agent use, with first-class support for OpenCode and Codex.
 - Optional security tools are never required and never installed automatically.
 
 ## Installation
@@ -98,7 +98,28 @@ git clone https://github.com/bolajiev/bughunt.git
 cd bughunt
 ```
 
-### Codex (recommended)
+### OpenCode
+
+OpenCode discovers native skills at `~/.config/opencode/skills/<id>/SKILL.md` for global use and `.opencode/skills/<id>/SKILL.md` for a project. It also reads global and project `.claude/skills` and `.agents/skills` compatibility directories.
+
+```bash
+# Global install for every OpenCode project
+./scripts/install.sh --opencode-user
+
+# Project-local install for one repository
+./scripts/install.sh --opencode-repo /path/to/your/repo
+```
+
+On Windows PowerShell:
+
+```powershell
+.\scripts\install.ps1 -OpenCodeUser
+.\scripts\install.ps1 -OpenCodeRepo C:\path\to\your\repo
+```
+
+Inside the bughunt repository, OpenCode also discovers `.agents/skills/bughunt` automatically through its compatibility search. The global install makes it available outside this repository.
+
+### Codex
 
 Codex reads repository skills from `.agents/skills/` and user skills from `~/.agents/skills/`.
 
@@ -142,22 +163,31 @@ For repository-scoped clients that read `.agents/skills/`, use `--codex-repo` or
 
 ```bash
 git pull
-./scripts/install.sh --codex-user --update   # refresh shipped files; extra files stay
-./scripts/install.sh --codex-user --help
+./scripts/install.sh --opencode-user --update   # refresh shipped files; extra files stay
+./scripts/install.sh --codex-user --update
+./scripts/install.sh --opencode-user --help
 
-./scripts/uninstall.sh --codex-user          # removes only files from the install manifest
+./scripts/uninstall.sh --opencode-user          # removes only files from the install manifest
 ```
 
 ```powershell
-.\scripts\install.ps1 -CodexUser -Update
-.\scripts\uninstall.ps1 -CodexUser
+.\scripts\install.ps1 -OpenCodeUser -Update
+.\scripts\uninstall.ps1 -OpenCodeUser
 ```
 
-Installed extras (for example an `engagements/` directory) are counted and preserved by uninstall. If an installation has no manifest, uninstall refuses to delete files and asks you to review the directory manually. Codex generally detects skill changes automatically; restart Codex (or your other client) if the skill does not appear. Full details, including manual installation, are in [docs/installation.md](docs/installation.md).
+Installed extras (for example an `engagements/` directory) are counted and preserved by uninstall. If an installation has no manifest, uninstall refuses to delete files and asks you to review the directory manually. OpenCode and Codex generally detect local skill changes automatically; use `/reload` in OpenCode or restart the client if the skill does not appear. Full details, including manual installation, are in [docs/installation.md](docs/installation.md).
 
 ## Activation
 
-In Codex, after installation, activate explicitly with:
+In **OpenCode**, mention the skill ID in your prompt:
+
+```text
+@bughunt Start an engagement intake for the authorized program I pasted below. Do not run any active tests until scope and authorization are recorded.
+```
+
+OpenCode can also load it automatically when your request matches the description. If it does not appear, run `/reload`.
+
+In **Codex**, activate explicitly with:
 
 ```text
 $bughunt
@@ -169,7 +199,7 @@ For example:
 $bughunt Start an engagement intake for the authorized program I pasted below. Do not run any active tests until scope and authorization are recorded.
 ```
 
-You can also type `/skills` in Codex to select the skill. In Claude Code, use `/bughunt`. Codex CLI 0.176.0 and later omit skill descriptions from the initial list by default, so explicit `$bughunt` activation is the most reliable method. The skill may also be selected implicitly when your request matches its description.
+You can also type `/skills` in Codex to select the skill. In **Claude Code**, use `/bughunt`. Codex CLI 0.176.0 and later omit skill descriptions from the initial list by default, so explicit `$bughunt` activation is the most reliable method. The skill may also be selected implicitly when your request matches its description.
 
 ## Quick start
 
@@ -344,7 +374,10 @@ Tests cover scope matching, wildcard/subdomain boundaries, IP/CIDR, exclusions, 
 
 | Environment | Install path | Activation | Notes |
 | --- | --- | --- | --- |
-| Codex (user) | `~/.agents/skills/bughunt/` | `$bughunt` or `/skills` | Primary target; detects changes automatically, restart if needed |
+| OpenCode (global) | `~/.config/opencode/skills/bughunt/` | `@bughunt` in a prompt | Native OpenCode location; use `/reload` if it does not appear |
+| OpenCode (project) | `<repo>/.opencode/skills/bughunt/` | `@bughunt` in a prompt | Native project location |
+| OpenCode (compatibility) | `<repo>/.agents/skills/bughunt/` | `@bughunt` in a prompt | Automatically read inside this repository |
+| Codex (user) | `~/.agents/skills/bughunt/` | `$bughunt` or `/skills` | Detects changes automatically, restart if needed |
 | Codex (repository) | `<repo>/.agents/skills/bughunt/` | `$bughunt` | Commit for team use; no admin rights needed |
 | Claude Code (user) | `~/.claude/skills/bughunt/` | `/bughunt` | Uses documented personal skill directory |
 | Claude Code (project) | `<repo>/.claude/skills/bughunt/` | `/bughunt` | Uses documented project skill directory |

@@ -5,7 +5,7 @@ license: "Apache-2.0"
 compatibility: "Python 3.11+; local filesystem; bundled scripts need no network access. Security tools are optional and must be detected locally before use."
 metadata:
   author: "bughunt contributors"
-  version: "1.0.0"
+  version: "1.1.0"
   project: "bughunt"
 ---
 

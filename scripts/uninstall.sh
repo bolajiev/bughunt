@@ -7,6 +7,8 @@ usage() {
 Usage: scripts/uninstall.sh [TARGET]
 
 Targets (choose one; default: --codex-user):
+  --opencode-user              Remove from ~/.config/opencode/skills/bughunt
+  --opencode-repo DIR          Remove from DIR/.opencode/skills/bughunt
   --codex-user                 Remove from ~/.agents/skills/bughunt
   --codex-repo DIR             Remove from DIR/.agents/skills/bughunt
   --claude-user                Remove from ~/.claude/skills/bughunt
@@ -32,13 +34,13 @@ DEST_OVERRIDE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --codex-user|--claude-user)
+    --opencode-user|--codex-user|--claude-user)
       [[ "$TARGET_SET" -eq 0 ]] || die "choose exactly one target"
       TARGET_KIND="${1#--}"
       TARGET_SET=1
       shift
       ;;
-    --codex-repo|--claude-repo)
+    --opencode-repo|--codex-repo|--claude-repo)
       [[ "$TARGET_SET" -eq 0 ]] || die "choose exactly one target"
       TARGET_KIND="${1#--}"
       TARGET_SET=1
@@ -68,20 +70,23 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$TARGET_KIND" in
+  opencode-user)
+    DEST="$HOME/.config/opencode/skills/bughunt"
+    ;;
   codex-user)
     DEST="$HOME/.agents/skills/bughunt"
     ;;
   claude-user)
     DEST="$HOME/.claude/skills/bughunt"
     ;;
-  codex-repo|claude-repo)
+  opencode-repo|codex-repo|claude-repo)
     [[ -d "$REPO_DIR" ]] || die "repository directory does not exist: $REPO_DIR"
     REPO_DIR="$(cd "$REPO_DIR" && pwd -P)"
-    if [[ "$TARGET_KIND" == "codex-repo" ]]; then
-      DEST="$REPO_DIR/.agents/skills/bughunt"
-    else
-      DEST="$REPO_DIR/.claude/skills/bughunt"
-    fi
+    case "$TARGET_KIND" in
+      opencode-repo) DEST="$REPO_DIR/.opencode/skills/bughunt" ;;
+      codex-repo) DEST="$REPO_DIR/.agents/skills/bughunt" ;;
+      claude-repo) DEST="$REPO_DIR/.claude/skills/bughunt" ;;
+    esac
     ;;
   dest)
     [[ -n "$DEST_OVERRIDE" ]] || die "--dest must not be empty"

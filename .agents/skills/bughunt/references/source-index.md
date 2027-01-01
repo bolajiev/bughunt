@@ -11,11 +11,14 @@ bughunt references the standards and public guidance below. All were checked on 
 | Agent Skills client showcase | Living page checked 2027-01-01 | https://agentskills.io/clients | Confirmation that multiple clients support the format; client-specific paths are documented by each client |
 | OpenAI Codex: Build skills | Web documentation checked 2027-01-01; page notes Codex CLI behavior from 0.176.0 | https://learn.chatgpt.com/docs/build-skills | Repository/user/admin skill locations (`.agents/skills`), optional `agents/openai.yaml` metadata fields, activation, restart guidance |
 | Claude Code: Extend Claude with skills | Web documentation checked 2027-01-01 | https://code.claude.com/docs/en/skills | Personal (`~/.claude/skills`) and project (`.claude/skills`) skill locations for optional installation |
+| OpenCode V2: Skills | V2 documentation checked 2027-01-01 | https://opencode.ai/docs/skills | Native global (`~/.config/opencode/skills`) and project (`.opencode/skills`) locations, compatibility sources (`.claude/skills`, `.agents/skills`), path-derived skill IDs, `@skill-id` prompt activation, `opencode/autoinvoke`, reload behavior |
+| OpenCode V2: Configuration | V2 documentation checked 2027-01-01 | https://opencode.ai/docs/config | Config locations, `skills` array, live reload and `/reload`; no restart required for config/skill changes |
 
 Notes:
 
 - Codex documentation states that repository skills are read from `.agents/skills` and user skills from `$HOME/.agents/skills`. Starting in Codex CLI 0.176.0, the initial skill list omits descriptions by default; explicit `$skill-name` invocation is therefore documented as the reliable activation method.
 - Codex documents optional `agents/openai.yaml` fields under `interface` and `policy`; bughunt uses only documented fields and no unsupported dependency metadata.
+- OpenCode V2 derives skill IDs from the file/directory path (not the frontmatter `name`). `bughunt/SKILL.md` therefore has ID `bughunt`; `@bughunt` loads it in a prompt. OpenCode also reads `.claude/skills` and `.agents/skills` for compatibility, while `--opencode-user` and `--opencode-repo` install to OpenCode's native locations. OpenCode documentation states local config/skill changes reload live and `/reload` forces a full reload; bughunt does not tell users to restart OpenCode after install.
 - The Agent Skills specification requires `name` and `description`, limits `name` to 64 characters and `description` to 1024 characters, and recommends keeping `SKILL.md` under 500 lines and the instruction body under about 5000 tokens.
 
 ## OWASP and application security references

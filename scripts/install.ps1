@@ -1,11 +1,17 @@
 <#
 .SYNOPSIS
-Install or update bughunt for Codex, Claude Code, or another compatible client.
+Install or update bughunt for OpenCode, Codex, Claude Code, or another compatible client.
 
 .DESCRIPTION
 Copies the skill from this repository into a client skill directory. No network
 access is performed. An existing installation is only updated when -Update is
 provided; files not shipped by bughunt are preserved.
+
+.EXAMPLE
+.\scripts\install.ps1 -OpenCodeUser
+
+.EXAMPLE
+.\scripts\install.ps1 -OpenCodeRepo C:\src\my-project
 
 .EXAMPLE
 .\scripts\install.ps1 -CodexUser
@@ -14,10 +20,12 @@ provided; files not shipped by bughunt are preserved.
 .\scripts\install.ps1 -CodexRepo C:\src\my-project
 
 .EXAMPLE
-.\scripts\install.ps1 -CodexUser -Update
+.\scripts\install.ps1 -OpenCodeUser -Update
 #>
 [CmdletBinding()]
 param(
+    [switch]$OpenCodeUser,
+    [string]$OpenCodeRepo = "",
     [switch]$CodexUser,
     [string]$CodexRepo = "",
     [switch]$ClaudeUser,
@@ -35,6 +43,8 @@ function Fail-Install {
 }
 
 $selected = 0
+if ($OpenCodeUser) { $selected++ }
+if ($OpenCodeRepo -ne "") { $selected++ }
 if ($CodexUser) { $selected++ }
 if ($CodexRepo -ne "") { $selected++ }
 if ($ClaudeUser) { $selected++ }
@@ -52,7 +62,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $repoRoot "LICENSE") -PathType Leaf)
     Fail-Install "source LICENSE not found at $repoRoot\LICENSE"
 }
 
-if ($CodexUser) {
+if ($OpenCodeUser) {
+    $dest = Join-Path $HOME ".config\opencode\skills\bughunt"
+    $targetKind = "opencode"
+}
+elseif ($CodexUser) {
     $dest = Join-Path $HOME ".agents\skills\bughunt"
     $targetKind = "codex"
 }
@@ -60,13 +74,17 @@ elseif ($ClaudeUser) {
     $dest = Join-Path $HOME ".claude\skills\bughunt"
     $targetKind = "claude"
 }
-elseif ($CodexRepo -ne "" -or $ClaudeRepo -ne "") {
-    $repoDir = if ($CodexRepo -ne "") { $CodexRepo } else { $ClaudeRepo }
+elseif ($OpenCodeRepo -ne "" -or $CodexRepo -ne "" -or $ClaudeRepo -ne "") {
+    $repoDir = if ($OpenCodeRepo -ne "") { $OpenCodeRepo } elseif ($CodexRepo -ne "") { $CodexRepo } else { $ClaudeRepo }
     if (-not (Test-Path -LiteralPath $repoDir -PathType Container)) {
         Fail-Install "repository directory does not exist: $repoDir"
     }
     $repoDir = (Resolve-Path -LiteralPath $repoDir).Path
-    if ($CodexRepo -ne "") {
+    if ($OpenCodeRepo -ne "") {
+        $dest = Join-Path $repoDir ".opencode\skills\bughunt"
+        $targetKind = "opencode"
+    }
+    elseif ($CodexRepo -ne "") {
         $dest = Join-Path $repoDir ".agents\skills\bughunt"
         $targetKind = "codex"
     }
@@ -270,13 +288,19 @@ Write-Output ""
 Write-Output "Installed bughunt skill version $version ($fileCount shipped files) to:"
 Write-Output "  $dest"
 Write-Output ""
-if ($targetKind -eq "codex") {
+if ($targetKind -eq "opencode") {
+    Write-Output "OpenCode activation: @bughunt in a prompt (or let OpenCode load it automatically)."
+    Write-Output "OpenCode loads local skills live; run /reload if it does not appear."
+}
+elseif ($targetKind -eq "codex") {
     Write-Output 'Codex activation: $bughunt'
+    Write-Output "Codex normally detects skill changes automatically; restart Codex if the skill does not appear."
 }
 elseif ($targetKind -eq "claude") {
     Write-Output "Claude Code activation: /bughunt"
+    Write-Output "Restart Claude Code if the skill does not appear."
 }
 else {
     Write-Output "Activate the skill using your client's skill-name syntax plus bughunt."
+    Write-Output "Reload or restart the client if the skill does not appear."
 }
-Write-Output "Restart guidance: Codex normally detects skill changes automatically; restart the client if the skill does not appear."
